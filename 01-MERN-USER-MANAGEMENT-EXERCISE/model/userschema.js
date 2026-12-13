@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 
@@ -38,14 +37,13 @@ const userSchema = new mongoose.Schema(
     age: {
       type: Number,
       required: [true, "Age is required"],
-      min: [18.000001, "Age must be greater than 18"]
+      min: [18, "Age must be 18 or above"]
     },
 
     role: {
       type: String,
-      enum: ["user", "admin"],
-      default: "user",
-      required: true
+      enum: ["USER", "ADMIN"],
+      default: "USER"
     }
   },
   { timestamps: true }

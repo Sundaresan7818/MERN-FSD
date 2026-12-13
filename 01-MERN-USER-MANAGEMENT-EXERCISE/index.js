@@ -1,4 +1,3 @@
-
 const express = require("express");
 const dotenv = require("dotenv");
 
@@ -12,16 +11,28 @@ const app = express();
 
 app.use(express.json());
 
+// Health check
 app.get("/health", (req, res) => {
   res.status(200).json({
-    success: true,
-    message: "Server is running successfully"
+    status: "OK",
+    message: "Server is running"
   });
 });
+
+// User routes
 app.use("/api/users", userRoutes);
 
+// Unknown route handler
+app.use((req, res, next) => {
+  const error = new Error("Route not found");
+  error.statusCode = 404;
+  next(error);
+});
+
+// Central error middleware
 app.use(errorMiddleware);
 
+// Start server
 const startServer = async () => {
   try {
     await connectDB();

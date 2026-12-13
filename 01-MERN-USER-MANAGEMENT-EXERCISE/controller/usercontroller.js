@@ -1,4 +1,3 @@
-
 const userService = require("../service/userservices");
 
 // Add user
@@ -8,7 +7,7 @@ const addUser = async (req, res, next) => {
 
     res.status(201).json({
       success: true,
-      message: "User added successfully",
+      message: "User created successfully",
       data: user
     });
   } catch (error) {
@@ -23,8 +22,22 @@ const getAllUsers = async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      message: "Users fetched successfully",
+      count: users.length,
       data: users
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// Get one user by ID
+const getAUser = async (req, res, next) => {
+  try {
+    const user = await userService.getAUser(req.params.id);
+
+    res.status(200).json({
+      success: true,
+      data: user
     });
   } catch (error) {
     next(error);
@@ -66,6 +79,7 @@ const deleteUser = async (req, res, next) => {
 module.exports = {
   addUser,
   getAllUsers,
+  getAUser,
   updateUser,
   deleteUser
 };
