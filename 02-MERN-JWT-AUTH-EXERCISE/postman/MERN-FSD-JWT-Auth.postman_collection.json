@@ -1,0 +1,24 @@
+{
+  "info": {
+    "name": "MERN-FSD JWT Auth",
+    "description": "Starter API collection for Exercise 2. Set baseUrl and run requests in order. Login stores the httpOnly cookie in Postman's cookie jar.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key":"baseUrl","value":"http://localhost:5000"},{"key":"userId","value":"REPLACE_WITH_USER_ID"}],
+  "item": [
+    {"name":"Health","request":{"method":"GET","url":"{{baseUrl}}/health"}},
+    {"name":"Auth","item":[
+      {"name":"Register USER","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Test User\",\n  \"email\": \"user@example.com\",\n  \"password\": \"UserPass123!\",\n  \"age\": 21\n}"},"url":"{{baseUrl}}/api/auth/register"}},
+      {"name":"Login USER","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"email\": \"user@example.com\",\n  \"password\": \"UserPass123!\"\n}"},"url":"{{baseUrl}}/api/auth/login"}},
+      {"name":"Current user (requires login)","request":{"method":"GET","url":"{{baseUrl}}/api/auth/me"}},
+      {"name":"Logout (requires login)","request":{"method":"POST","url":"{{baseUrl}}/api/auth/logout"}}
+    ]},
+    {"name":"Users","item":[
+      {"name":"List users (ADMIN only)","request":{"method":"GET","url":"{{baseUrl}}/api/users"}},
+      {"name":"Get user by ID (own profile or ADMIN)","request":{"method":"GET","url":"{{baseUrl}}/api/users/{{userId}}"}},
+      {"name":"Update user (own profile or ADMIN)","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Updated Test User\"\n}"},"url":"{{baseUrl}}/api/users/{{userId}}"}},
+      {"name":"Delete user (ADMIN only)","request":{"method":"DELETE","url":"{{baseUrl}}/api/users/{{userId}}"}},
+      {"name":"POST users (expected 404)","request":{"method":"POST","url":"{{baseUrl}}/api/users"}}
+    ]}
+  ]
+}
