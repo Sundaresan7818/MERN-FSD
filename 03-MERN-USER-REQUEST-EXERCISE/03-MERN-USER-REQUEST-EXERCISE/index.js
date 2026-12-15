@@ -1,0 +1,10 @@
+import dotenv from "dotenv";dotenv.config();
+import express from "express";import cookieParser from "cookie-parser";import cors from "cors";
+import connectDB from "./config/db.js";
+import authRoutes from "./routes/authRoute.js";import userRoutes from "./routes/userRoute.js";import requestRoutes from "./routes/requestRoute.js";
+import {notFound,errorHandler} from "./middleware/errorMiddleware.js";
+const app=express();app.use(cors({origin:true,credentials:true}));app.use(express.json());app.use(cookieParser());
+app.get("/health",(req,res)=>res.status(200).json({success:true,message:"API is healthy"}));
+app.use("/api/auth",authRoutes);app.use("/api/users",userRoutes);app.use("/api/requests",requestRoutes);
+app.use(notFound);app.use(errorHandler);
+const port=process.env.PORT||5000;await connectDB();app.listen(port,()=>console.log(`Server running on port ${port}`));

@@ -1,0 +1,12 @@
+import express from "express";
+import {create,mine,all,one,edit,cancel,decide} from "../controller/requestController.js";
+import {protect,authorizeRoles} from "../middleware/authMiddleware.js";
+const r=express.Router();r.use(protect);
+r.post("/",authorizeRoles("USER"),create);
+r.get("/my",authorizeRoles("USER"),mine);
+r.get("/",authorizeRoles("ADMIN"),all);
+r.get("/:id",one);
+r.patch("/:id",authorizeRoles("USER"),edit);
+r.patch("/:id/cancel",authorizeRoles("USER"),cancel);
+r.patch("/:id/status",authorizeRoles("ADMIN"),decide);
+export default r;
