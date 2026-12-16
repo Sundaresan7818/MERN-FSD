@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+:root { font-family: Inter, ui-sans-serif, system-ui, Arial, sans-serif; color: #172033; background: #f3f6fb; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+.auth-shell, .dashboard-shell { min-height: 100vh; display: grid; place-items: center; padding: 28px 16px; }
+.panel, .dashboard-card { width: min(100%, 460px); background: white; border: 1px solid #dce3ee; border-radius: 14px; padding: 30px; box-shadow: 0 12px 35px rgba(24, 39, 75, .08); }
+h1 { margin: 0 0 8px; font-size: 28px; }
+h2 { margin-top: 30px; }
+.muted, .below { color: #68758a; }
+label { display: block; margin: 18px 0 6px; font-weight: 600; }
+input { display: block; width: 100%; margin-top: 7px; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; }
+input:focus { border-color: #2864d8; box-shadow: 0 0 0 3px rgba(40,100,216,.12); }
+button { width: 100%; margin-top: 22px; border: 0; border-radius: 8px; padding: 12px 16px; background: #173b73; color: white; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+button.secondary { width: auto; margin: 0; background: #e8eef8; color: #173b73; }
+a { color: #2056ae; font-weight: 600; }
+.below { margin: 20px 0 0; text-align: center; }
+.notice { white-space: pre-line; background: #edf4ff; border: 1px solid #c9dcff; color: #214b86; padding: 11px 12px; border-radius: 8px; }
+.notice.error, .field-error { color: #b42318; }
+.field-error { display: block; margin-top: 5px; }
+.center { min-height: 100vh; display: grid; place-items: center; color: #526178; }
+.dashboard-card { width: min(100%, 700px); }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.eyebrow { margin: 0 0 7px; color: #68758a; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.profile { margin: 0; border-top: 1px solid #e5eaf1; }
+.profile div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid #e5eaf1; }
+dt { color: #68758a; font-weight: 600; }
+dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .panel, .dashboard-card { padding: 22px; }
+  .topbar { align-items: flex-start; flex-direction: column; }
+  button.secondary { width: 100%; }
+}
