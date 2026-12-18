@@ -17,34 +17,48 @@ export function AuthProvider({ children }) {
   const navigate = useNavigate();
 
   const clearSession = useCallback((message = "") => {
-    setUser(null);
-    setStatus("guest");
-    setSessionMessage(message);
-    navigate("/login", { replace: true, state: message ? { message } : null });
-  }, [navigate]);
+  sessionStorage.removeItem("wasLoggedIn");
+  setUser(null);
+  setStatus("guest");
+  setSessionMessage(message);
+  navigate("/login", {
+    replace: true,
+    state: message ? { message } : null
+  });
+}, [navigate]);
 
   const restoreSession = useCallback(async () => {
-    setStatus("loading");
-    try {
-      const response = await authApi.me();
-      setUser(getUser(response));
-      setStatus("authenticated");
-      setSessionMessage("");
-    } catch (error) {
-      if (error.response?.status === 401) {
-        setUser(null);
-        setStatus("guest");
-      } else {
-        setUser(null);
-        setStatus("guest");
-      }
-    }
-  }, []);
+  setStatus("loading");
 
+  try {
+    const response = await authApi.me();
+    setUser(getUser(response));
+    setStatus("authenticated");
+    sessionStorage.setItem("wasLoggedIn", "true");
+    setSessionMessage("");
+  } catch (error) {
+    const message = error.response?.data?.message;
+    const wasLoggedIn = sessionStorage.getItem("wasLoggedIn");
+
+    if (
+      error.response?.status === 401 &&
+      (wasLoggedIn === "true" ||
+        message === "Invalid or expired token" ||
+        message === "User no longer exists")
+    ) {
+      clearSession("Session expired. Please log in again.");
+      return;
+    }
+
+    setUser(null);
+    setStatus("guest");
+  }
+}, [clearSession]);
   const login = useCallback(async (credentials) => {
     const response = await authApi.login(credentials);
     setUser(getUser(response));
     setStatus("authenticated");
+    sessionStorage.setItem("wasLoggedIn", "true");
     setSessionMessage("");
     return response;
   }, []);
@@ -57,6 +71,7 @@ export function AuthProvider({ children }) {
     } finally {
       setUser(null);
       setStatus("guest");
+      sessionStorage.removeItem("wasLoggedIn");
       setSessionMessage("");
       navigate("/login", { replace: true });
     }
