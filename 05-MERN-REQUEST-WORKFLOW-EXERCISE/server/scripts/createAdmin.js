@@ -1,0 +1,3 @@
+require("dotenv").config();
+const mongoose=require("mongoose");const User=require("../model/userSchema");
+(async()=>{try{await mongoose.connect(process.env.MONGO_URI);const email=process.env.ADMIN_EMAIL.toLowerCase();if(await User.findOne({role:"ADMIN"})){console.log("An ADMIN already exists");process.exit(0);}await User.create({name:process.env.ADMIN_NAME,email,password:process.env.ADMIN_PASSWORD,age:30,role:"ADMIN"});console.log("ADMIN created");}catch(e){console.error(e.message);process.exitCode=1;}finally{await mongoose.disconnect();}})();
